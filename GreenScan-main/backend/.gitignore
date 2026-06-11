@@ -1,0 +1,57 @@
+# Ambiente Virtual Python
+venv/
+env/
+ENV/
+.venv
+
+# Dependências instaladas
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos temporários
+tmp/
+temp/
+
+# Docker
+docker-compose.override.yml
+.dockerignore

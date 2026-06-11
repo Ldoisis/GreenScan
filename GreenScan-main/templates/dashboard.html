@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — GreenScan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-50">
+
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🌿</span>
+            <h1 class="text-xl font-bold text-[#3B6D11]">GreenScan</h1>
+        </div>
+        <a href="/" class="text-[#3B6D11] hover:underline">← Voltar</a>
+    </div>
+</nav>
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8">Seu Dashboard</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <p class="text-gray-600 text-sm">Total de Denúncias</p>
+            <p class="text-4xl font-bold text-[#3B6D11]" id="total-reports">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <p class="text-gray-600 text-sm">Confirmadas</p>
+            <p class="text-4xl font-bold text-green-600" id="confirmed-reports">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <p class="text-gray-600 text-sm">Impacto</p>
+            <p class="text-4xl font-bold text-blue-600">-</p>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-bold mb-4">Suas Denúncias</h3>
+        <p class="text-gray-600">Funcionalidade de autenticação em desenvolvimento...</p>
+    </div>
+</div>
+
+<script>
+    // Carregar estatísticas
+    fetch('/api/reports')
+        .then(r => r.json())
+        .then(reports => {
+            document.getElementById('total-reports').textContent = reports.length;
+            const confirmed = reports.filter(r => r.status === 'confirmed').length;
+            document.getElementById('confirmed-reports').textContent = confirmed;
+        })
+        .catch(e => console.error('Erro:', e));
+</script>
+
+</body>
+</html>
